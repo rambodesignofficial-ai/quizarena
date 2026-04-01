@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — StudieSlim</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo">
+    <img src="Black White Simple Modern Neon Griddy Bold Technology Pixel Electronics Store Logo.png" alt="Quiz Arena logo" class="site-brand-image">
+    <span>Quiz Arena</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html" class="active">Start Quiz</a></li>
+    <li><a href="results.html">Resultaten</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  
+ 
+</nav>
+
+<!-- ── SELECTION ── -->
+<div id="v-selection">
+  <div class="container">
+    <div class="quiz-page-title">
+      <span class="chip chip-blue quiz-chip">Test jouw kennis</span>
+      <h1>Kies jouw quiz</h1>
+      <p>Lees de informatiepagina, speel daarna de quiz.</p>
+    </div>
+
+    <div class="difficulty-block">
+      <div class="diff-label">
+        <span class="chip chip-green">Makkelijk</span>
+        <span>Voor iedereen geschikt</span>
+      </div>
+      <div class="quiz-cards">
+        <div class="qcard" onclick="startQuiz('efe')">
+          <span class="qcard-icon">💳</span>
+          <h3>Terugbetalen &amp; OV-kaart</h3>
+          <p>Wanneer betaal je terug? Hoe werkt de OV-kaart voor studenten? Alles over de praktische kant van DUO.</p>
+          <div class="qcard-footer">
+            <span class="chip chip-green">Makkelijk</span>
+            <span>10 vragen · Door Efe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="difficulty-block">
+      <div class="diff-label">
+        <span class="chip chip-amber">Gemiddeld</span>
+        <span>Iets meer uitdaging</span>
+      </div>
+      <div class="quiz-cards">
+        <div class="qcard" onclick="startQuiz('raman')">
+          <span class="qcard-icon">📋</span>
+          <h3>Basisbeurs &amp; Aanvullende Beurs</h3>
+          <p>Wat is het verschil tussen een beurs en een lening? Hoeveel kun je lenen? Test jouw kennis over studiefinanciering.</p>
+          <div class="qcard-footer">
+            <span class="chip chip-amber">Gemiddeld</span>
+            <span>10 vragen · Door Raman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="difficulty-block">
+      <div class="diff-label">
+        <span class="chip chip-red">Moeilijk</span>
+        <span>Voor de echte kenners</span>
+      </div>
+      <div class="quiz-cards">
+        <div class="qcard qcard-disabled">
+          <span class="qcard-icon">🔒</span>
+          <h3>Binnenkort beschikbaar</h3>
+          <p>Er wordt hard gewerkt aan een uitdagendere quiz. Kom later terug!</p>
+          <div class="qcard-footer"><span>Binnenkort</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUIZ PLAY ── -->
+<div id="v-quiz" class="view-hidden">
+  <div class="container quiz-screen">
+    <button class="btn btn-secondary quiz-back-btn" onclick="backToSelection()">← Terug</button>
+
+    <div class="quiz-wrap">
+      <div>
+        <!-- INFO BLOCK -->
+        <div class="info-block" id="info-block">
+          <h2 id="info-title"></h2>
+          <div id="info-body"></div>
+          <div id="info-photo" class="info-photo-wrap"></div>
+          <div class="info-actions">
+            <button class="btn btn-primary" onclick="beginQuiz()">Ik heb het gelezen — start quiz →</button>
+          </div>
+        </div>
+
+        <!-- NAME ROW -->
+        <div class="name-row view-hidden" id="name-row">
+          <label for="pname">Jouw naam</label>
+          <input class="name-input" id="pname" type="text" placeholder="Vul je naam in…" maxlength="28">
+        </div>
+
+        <!-- QUESTION CARD -->
+        <div class="question-card view-hidden" id="q-card">
+          <div class="progress-row">
+            <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+            <span class="progress-label" id="prog-label">Vraag 1 / 10</span>
+          </div>
+          <div class="question-text" id="q-text"></div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="q-actions">
+            <button class="btn btn-primary view-hidden" id="next-btn" onclick="nextQ()">Volgende →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="q-sidebar">
+        <div class="q-sidebar-label">Wist je dat?</div>
+        <img src="1690456024381.jpeg" alt="Studenten en studiefinanciering" class="sidebar-photo" id="sidebar-photo">
+        <div class="q-sidebar-fact" id="sidebar-fact">Selecteer een quiz om te starten.</div>
+        <p id="sidebar-extra"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESULTS ── -->
+<div id="v-results" class="view-hidden">
+  <div class="container results-screen">
+    <div class="results-top">
+      <h1>Jouw resultaten</h1>
+      <p class="sub" id="res-sub"></p>
+
+      <div class="score-donut" id="score-donut">
+        <div class="score-donut-inner">
+          <span class="score-big" id="score-big">0/10</span>
+          <span class="score-small">score</span>
+        </div>
+      </div>
+
+      <div class="badge-area">
+        <span class="badge-emoji" id="badge-emoji">🎖️</span>
+        <span class="badge-text" id="badge-text"></span>
+      </div>
+    </div>
+
+    <div class="result-grid" id="result-grid"></div>
+
+    <div class="leaderboard-section">
+      <h3 class="leaderboard-title">🏆 Ranglijst</h3>
+      <div class="lb-wrap">
+        <div class="lb-head">
+          <span>#</span><span>Naam</span><span>Score</span>
+        </div>
+        <div id="lb-body"></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-secondary" onclick="backToSelection()">← Naar overzicht</button>
+      <button class="btn btn-primary" onclick="retryQuiz()">🔄 Opnieuw spelen</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p>© 2026 StudieSlim · Raman &amp; Efe · Gemeente Otterdam</p>
+      <p><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Cookie Notice</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="quiz.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const p = new URLSearchParams(window.location.search).get('quiz');
+    if (p) startQuiz(p);
+  });
+</script>
+</body>
+</html>
